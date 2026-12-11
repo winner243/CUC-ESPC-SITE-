@@ -1,0 +1,111 @@
+{
+ "ts": "2026-12-01T18:50:22.804Z",
+ "tempSaId": "f30d5359-dc37-4387-95d8-8bbdde695f23",
+ "total": 17,
+ "passed": 17,
+ "results": [
+  {
+   "id": "SA-FIXTURE",
+   "expected": "compte de test créé (student)",
+   "actual": "HTTP=200 id=f30d5359-dc37-4387-95d8-8bbdde695f23",
+   "pass": true
+  },
+  {
+   "id": "SA-BOOTSTRAP",
+   "expected": "role=super_admin, member_code NULL",
+   "actual": "role=super_admin code=null",
+   "pass": true
+  },
+  {
+   "id": "SA-BOOTSTRAP-AUDIT",
+   "expected": "1 ligne audit",
+   "actual": "n=1",
+   "pass": true
+  },
+  {
+   "id": "SA-LOGIN",
+   "expected": "200 + token",
+   "actual": "HTTP=200 token=true",
+   "pass": true
+  },
+  {
+   "id": "SA-READ-ALL-PROFILES",
+   "expected": "tous les profils (6)",
+   "actual": "rows=6",
+   "pass": true
+  },
+  {
+   "id": "SA-READ-AUDIT",
+   "expected": "lignes visibles",
+   "actual": "HTTP=200 rows=3",
+   "pass": true
+  },
+  {
+   "id": "SA-READ-DRAFT-COURSE",
+   "expected": "1 ligne visible",
+   "actual": "rows=1",
+   "pass": true
+  },
+  {
+   "id": "SA-WRITE-PROGRAM",
+   "expected": "création 201",
+   "actual": "HTTP=201 id=7dc0614a-12d6-4862-ae5f-de752a0b6c05",
+   "pass": true
+  },
+  {
+   "id": "SA-DELETE-PROGRAM",
+   "expected": "suppression 204",
+   "actual": "HTTP=204",
+   "pass": true
+  },
+  {
+   "id": "SA-WRITE-LANDING",
+   "expected": "valeur modifiée",
+   "actual": "HTTP=204 value=M8 probe",
+   "pass": true
+  },
+  {
+   "id": "SA-LANDING-RESTORED",
+   "expected": "valeur initiale restaurée",
+   "actual": "value=Apprenez l'anglais, à votre rythme",
+   "pass": true
+  },
+  {
+   "id": "SA-WRITE-SETTINGS",
+   "expected": "insertion 201",
+   "actual": "HTTP=201 value=ok",
+   "pass": true
+  },
+  {
+   "id": "SA-DELETE-SETTINGS",
+   "expected": "suppression 204",
+   "actual": "HTTP=204",
+   "pass": true
+  },
+  {
+   "id": "SA-CREATE-COURSE-LIMITATION",
+   "expected": "constat : 403 (policy insert teacher uniquement)",
+   "actual": "HTTP=403 count=0",
+   "pass": true,
+   "detail": "MANQUE FONCTIONNEL (non-sécurité) : aucune policy INSERT SA sur courses"
+  },
+  {
+   "id": "SA-AUDIT-INSERT",
+   "expected": "refusé, aucune ligne",
+   "actual": "HTTP=403 before=3 after=3",
+   "pass": true
+  },
+  {
+   "id": "SA-ANON-PROFILES",
+   "expected": "0 ligne",
+   "actual": "rows=0",
+   "pass": true
+  },
+  {
+   "id": "SA-CLEANUP",
+   "expected": "compte supprimé, 0 super_admin restant",
+   "actual": "auth=0 sa=0",
+   "pass": true
+  }
+ ]
+}

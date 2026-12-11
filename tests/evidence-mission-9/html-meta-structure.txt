@@ -1,0 +1,4 @@
+﻿main-message present: false
+main#contenu present: true
+viewport: name="viewport" content="width=device-width, initial-scale=1"
+header/main/footer count: 1 1 1

@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Lint, typecheck, test & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod
+
+      - name: Build
+        run: pnpm build
+
+  db-migrations:
+    name: Validate migrations on a fresh database
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: english_club_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d english_club_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install postgresql-client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Apply Supabase auth stubs
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/db/supabase-auth-stubs.sql
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/english_club_test
+
+      - name: Apply migrations in order
+        run: |
+          for f in supabase/migrations/*.sql; do
+            echo "Applying $f"
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"
+          done
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/english_club_test
+
+      # Ordre CI imposé : admin → roles → rls → pedagogy (la suite rls dépend
+      # du fixture Super Admin créé par roles ; run-suite.js en local).
+      - name: Run admin modules tests
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/db/admin-modules-tests.sql
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/english_club_test
+
+      - name: Run role & member code tests
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/db/roles-member-codes-tests.sql
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/english_club_test
+
+      - name: Run RLS isolation tests
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/db/rls-tests.sql
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/english_club_test
+
+      - name: Run pedagogy tests
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/db/pedagogy-tests.sql
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/english_club_test

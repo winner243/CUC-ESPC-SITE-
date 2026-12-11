@@ -1,0 +1,42 @@
+{
+ "total": 6,
+ "passed": 6,
+ "results": [
+  {
+   "id": "R1-FIXTURE",
+   "expected": "profil student AVANT bootstrap",
+   "actual": "{\"role\":\"student\",\"member_code\":\"EC-2026-000061\"}",
+   "pass": true
+  },
+  {
+   "id": "R1-ATOMICITE",
+   "expected": "erreur + rôle resté student",
+   "actual": "err=P0001 role=student",
+   "pass": true
+  },
+  {
+   "id": "R1-SOURCE-CORRIGE",
+   "expected": "super_admin, member_code NULL, audit 1",
+   "actual": "err=none {\"role\":\"super_admin\",\"member_code\":null,\"audits\":1}",
+   "pass": true
+  },
+  {
+   "id": "R1-IDEMPOTENCE",
+   "expected": "aucune erreur, audit toujours 1",
+   "actual": "err=none audits=1",
+   "pass": true
+  },
+  {
+   "id": "R1-COMPTE-INEXISTANT",
+   "expected": "exception BOOTSTRAP REFUSÉ",
+   "actual": "err=BOOTSTRAP REFUSÉ : aucun compte auth.users avec cet email (ghost.inexistant@ec8.",
+   "pass": true
+  },
+  {
+   "id": "R1-ROLLBACK-PROPRE",
+   "expected": "0 utilisateur résiduel",
+   "actual": "count=0",
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "ts": "2026-12-01T17:49:14.866Z",
+ "total": 22,
+ "passed": 19,
+ "failed": 3,
+ "results": [
+  {
+   "id": "LOGIN-TEACHER-B",
+   "expected": "token obtenu",
+   "actual": "token=true",
+   "pass": true
+  },
+  {
+   "id": "MEDIA-ENROLLED",
+   "expected": "1 média visible",
+   "actual": "rows=1",
+   "pass": true
+  },
+  {
+   "id": "MEDIA-NOT-ENROLLED",
+   "expected": "0 média visible",
+   "actual": "rows=0",
+   "pass": true
+  },
+  {
+   "id": "IDOR-COURSE-UPDATE",
+   "expected": "refusé, titre inchangé",
+   "actual": "HTTP=204 titre=M8 Course",
+   "pass": true
+  },
+  {
+   "id": "ANSWER-KEY-OTHER-TEACHER",
+   "expected": "0 ligne",
+   "actual": "rows=0",
+   "pass": true
+  },
+  {
+   "id": "IDOR-CORRECTION-OTHER-TEACHER",
+   "expected": "refusé, score inchangé",
+   "actual": "HTTP=204 score=null",
+   "pass": true
+  },
+  {
+   "id": "CORRECTION-OWNER-TEACHER",
+   "expected": "autorisé (204), score=80",
+   "actual": "HTTP=204 score=80.00",
+   "pass": true
+  },
+  {
+   "id": "AUDIT-SELECT-STUDENT",
+   "expected": "HTTP 200, rows>=0",
+   "actual": "HTTP=200 rows=0",
+   "pass": true
+  },
+  {
+   "id": "AUDIT-SELECT-ANON",
+   "expected": "HTTP 200, rows>=0",
+   "actual": "HTTP=200 rows=0",
+   "pass": true
+  },
+  {
+   "id": "COUNTERS-SELECT-STUDENT",
+   "expected": "HTTP 200, rows>=0",
+   "actual": "HTTP=200 rows=0",
+   "pass": true
+  },
+  {
+   "id": "ANON-COURSES",
+   "expected": "HTTP 200, rows>=0",
+   "actual": "HTTP=200 rows=0",
+   "pass": true
+  },
+  {
+   "id": "ANON-PROFILES",
+   "expected": "HTTP 200, rows>=0",
+   "actual": "HTTP=200 rows=0",
+   "pass": true
+  },
+  {
+   "id": "STUDENT-SETTINGS-READ",
+   "expected": "HTTP 200, rows>=1",
+   "actual": "HTTP=200 rows=1",
+   "pass": true
+  },
+  {
+   "id": "STUDENT-LANDING-READ",
+   "expected": "HTTP 200, rows>=1",
+   "actual": "HTTP=200 rows=5",
+   "pass": true
+  },
+  {
+   "id": "ANON-LANDING-READ",
+   "expected": "HTTP 200, rows>=1",
+   "actual": "HTTP=200 rows=5",
+   "pass": true
+  },
+  {
+   "id": "STUDENT-WRITE-SETTINGS",
+   "expected": "refusé (403/401/404)",
+   "actual": "HTTP=204",
+   "pass": false
+  },
+  {
+   "id": "STUDENT-WRITE-LANDING",
+   "expected": "refusé (403/401/404)",
+   "actual": "HTTP=204",
+   "pass": false
+  },
+  {
+   "id": "STUDENT-WRITE-PROGRAMS",
+   "expected": "refusé (403/401)",
+   "actual": "HTTP=403",
+   "pass": true
+  },
+  {
+   "id": "STUDENT-WRITE-ENROLLMENTS",
+   "expected": "refusé (400/403/401)",
+   "actual": "HTTP=400",
+   "pass": true
+  },
+  {
+   "id": "ANON-WRITE-LANDING",
+   "expected": "refusé (401/403/404)",
+   "actual": "HTTP=204",
+   "pass": false
+  },
+  {
+   "id": "STORAGE-DIRECT-UPLOAD",
+   "expected": "refusé",
+   "actual": "HTTP=400",
+   "pass": true
+  },
+  {
+   "id": "STORAGE-SIGN-CLIENT",
+   "expected": "refusé",
+   "actual": "HTTP=400",
+   "pass": true
+  }
+ ]
+}

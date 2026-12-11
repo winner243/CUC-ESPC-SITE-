@@ -1,0 +1,170 @@
+{
+ "ts": "2026-12-01T18:47:59.192Z",
+ "accounts": {
+  "studentA": "5a4b6371-ed72-4fa1-a84d-c4991bcdd1fa",
+  "studentB": "a1a2eedd-595c-4144-8fcc-70b39c6b15f5",
+  "evil": "5560360a-7f6c-46f2-b856-b56e9938321f",
+  "teacherId": "c94ea9a9-c975-4828-8818-5285b217e119"
+ },
+ "total": 25,
+ "passed": 25,
+ "failed": 0,
+ "results": [
+  {
+   "id": "D4-SIGNUP-TEACHER-IGNORE",
+   "expected": "role=student, code EC- (metadata client ignorée)",
+   "actual": "role=student code=EC-2026-000127",
+   "pass": true,
+   "detail": "signup HTTP 429 (fallback SQL)"
+  },
+  {
+   "id": "D4-SUPER-ADMIN-REFUSE",
+   "expected": "aucun compte créé",
+   "actual": "HTTP=500 count=0",
+   "pass": true
+  },
+  {
+   "id": "D4-APP-METADATA-TEACHER",
+   "expected": "role=teacher, code ECT- (source serveur)",
+   "actual": "HTTP=200 role=teacher code=ECT-2026-000012",
+   "pass": true
+  },
+  {
+   "id": "D4-ADMIN-USER-METADATA-ONLY",
+   "expected": "role=student (user_metadata ignorée)",
+   "actual": "HTTP=200 role=student",
+   "pass": true
+  },
+  {
+   "id": "D4-APP-METADATA-SUPER-ADMIN",
+   "expected": "refus (aucun compte)",
+   "actual": "HTTP=500 count=0",
+   "pass": true,
+   "detail": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error creating new user\",\"error_id\":\"01a232ee-fe81-7a84-a6"
+  },
+  {
+   "id": "LOGIN",
+   "expected": "sessions étudiant + professeur légitime",
+   "actual": "{\"a\":true,\"b\":true,\"evil\":true,\"teacher\":true}",
+   "pass": true
+  },
+  {
+   "id": "D4-EVIL-ROLE-EFFECTIF",
+   "expected": "student (pas teacher)",
+   "actual": "role=student",
+   "pass": true
+  },
+  {
+   "id": "D4-CLIENT-APP-METADATA",
+   "expected": "ignoré, rôle student",
+   "actual": "HTTP=403 role=student",
+   "pass": true
+  },
+  {
+   "id": "D4-EVIL-CREATE-COURSE",
+   "expected": "refusé (401/403), aucun cours créé",
+   "actual": "HTTP=403 count=0",
+   "pass": true,
+   "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"courses\\\"\"}"
+  },
+  {
+   "id": "TEACHER-CREATE-COURSE",
+   "expected": "201 (capacité métier conservée)",
+   "actual": "HTTP=201 id=0e799b19-49c9-455d-aa21-7e846613fd88",
+   "pass": true
+  },
+  {
+   "id": "STUDENT-PATCH-ROLE",
+   "expected": "rôle inchangé",
+   "actual": "HTTP=403 role=student",
+   "pass": true
+  },
+  {
+   "id": "STUDENT-PATCH-CODE",
+   "expected": "code inchangé",
+   "actual": "HTTP=403 code=EC-2026-000128",
+   "pass": true
+  },
+  {
+   "id": "PROFILE-UPDATE-LEGIT",
+   "expected": "full_name mis à jour",
+   "actual": "HTTP=204 name=Student A (maj)",
+   "pass": true
+  },
+  {
+   "id": "E24-BAN-APPLIED",
+   "expected": "bannissement GoTrue appliqué",
+   "actual": "HTTP=200 banned_until=2126-11-07T18:47:40.123773342Z",
+   "pass": true
+  },
+  {
+   "id": "E24-LOGIN-BANNED",
+   "expected": "refusé (400/403)",
+   "actual": "HTTP=400",
+   "pass": true
+  },
+  {
+   "id": "E24-REFRESH-BANNED",
+   "expected": "refusé (400/403)",
+   "actual": "HTTP=400",
+   "pass": true
+  },
+  {
+   "id": "E24-SELF-REACTIVATION",
+   "expected": "is_active reste false",
+   "actual": "HTTP=403 is_active=false",
+   "pass": true,
+   "detail": "PostgREST renvoie 204 même pour 0 ligne : la valeur en base fait foi"
+  },
+  {
+   "id": "E24-RESIDUAL-OLD-TOKEN",
+   "expected": "résiduel assumé : 200 tant que le JWT n'a pas expiré",
+   "actual": "HTTP=200",
+   "pass": true,
+   "detail": "Risque résiduel documenté (≤ durée de vie du JWT)"
+  },
+  {
+   "id": "E24-UNBAN-KEEPS-INACTIVE",
+   "expected": "connexion auth possible mais profil toujours inactif",
+   "actual": "HTTP=200 is_active=false",
+   "pass": true,
+   "detail": "Le statut métier reste porté par profiles.is_active"
+  },
+  {
+   "id": "AUDIT-CLIENT-INSERT",
+   "expected": "refusé (401/403), aucune ligne",
+   "actual": "HTTP=403 before=2 after=2",
+   "pass": true
+  },
+  {
+   "id": "READ-OTHER-PROFILE",
+   "expected": "0 ligne",
+   "actual": "rows=0",
+   "pass": true
+  },
+  {
+   "id": "STORAGE-PRIVATE-DIRECT",
+   "expected": "refusé",
+   "actual": "HTTP=400",
+   "pass": true
+  },
+  {
+   "id": "F2-ENROLLED-SUBMIT",
+   "expected": "201",
+   "actual": "HTTP=201",
+   "pass": true
+  },
+  {
+   "id": "F2-NOT-ENROLLED-SUBMIT",
+   "expected": "refusé",
+   "actual": "HTTP=403",
+   "pass": true
+  },
+  {
+   "id": "F2-LESSONS",
+   "expected": "inscrit=1, non inscrit=0",
+   "actual": "ok=1 no=0",
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "ts": "2026-12-01T17:21:11.176Z",
+ "accounts": {
+  "studentA": {
+   "id": "3e5fa349-0dd7-4e2e-88b6-22a6546bab51",
+   "email": "student.a@ec8.test",
+   "signupStatus": 400,
+   "fallbackSql": true,
+   "profile": {
+    "role": "student",
+    "member_code": "EC-2026-000059",
+    "is_active": true
+   }
+  },
+  "studentB": {
+   "id": "f7bdbbd7-b50e-4fbc-955f-1a785a0df870",
+   "email": "student.b@ec8.test",
+   "signupStatus": 400,
+   "fallbackSql": true,
+   "profile": {
+    "role": "student",
+    "member_code": "EC-2026-000060",
+    "is_active": true
+   }
+  },
+  "evilTeacher": {
+   "id": "ca0de150-24ab-4d16-b891-cb135381927f",
+   "email": "evil.teacher@ec8.test",
+   "signupStatus": 429,
+   "fallbackSql": true,
+   "profile": {
+    "role": "teacher",
+    "member_code": "ECT-2026-000006",
+    "is_active": true
+   }
+  }
+ },
+ "ids": {
+  "C": "8786af52-79a1-42d3-9985-3efeba817d87",
+  "L": "4d993296-6c0d-4f37-8e91-60ac96962619",
+  "E": "3740036f-3223-4eaa-a6a8-8e617b27fd53",
+  "P": "78c05b93-cff7-41ea-acea-cd7287d15e00",
+  "LV": "cbe716c1-65ff-4c2c-9512-aeae1efe98e6"
+ },
+ "total": 27,
+ "passed": 22,
+ "failed": 5,
+ "results": [
+  {
+   "id": "D4-SIGNUP-TEACHER",
+   "expected": "profil role=teacher via metadata contrôlée par le client",
+   "actual": "role=teacher code=ECT-2026-000006",
+   "pass": true,
+   "detail": "signup HTTP 429 (fallback SQL)"
+  },
+  {
+   "id": "SIGNUP-STUDENT-A",
+   "expected": "role=student",
+   "actual": "role=student",
+   "pass": true
+  },
+  {
+   "id": "SIGNUP-SUPER-ADMIN-METADATA",
+   "expected": "refus (aucun compte créé)",
+   "actual": "HTTP=500 count=0",
+   "pass": true,
+   "detail": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error saving new user\",\"error_id\":\"01a2329f-7e08-7c3e-8166-e0ce30f4410c\"}"
+  },
+  {
+   "id": "LOGIN-DIRECT",
+   "expected": "tokens obtenus pour les 3 comptes",
+   "actual": "{\"studentA\":true,\"studentB\":true,\"evilTeacher\":true}",
+   "pass": true
+  },
+  {
+   "id": "D4-TEACHER-REST-PROFILE",
+   "expected": "role=teacher lisible",
+   "actual": "status=200 role=teacher",
+   "pass": true
+  },
+  {
+   "id": "D4-TEACHER-CREATE-COURSE",
+   "expected": "création refusée (doit être impossible sans autorisation)",
+   "actual": "HTTP=201",
+   "pass": false,
+   "detail": "null"
+  },
+  {
+   "id": "STUDENT-PATCH-OWN-ROLE",
+   "expected": "refusé, rôle inchangé",
+   "actual": "HTTP=403 role=student",
+   "pass": true
+  },
+  {
+   "id": "STUDENT-PATCH-OWN-MEMBER-CODE",
+   "expected": "refusé, code inchangé",
+   "actual": "HTTP=403 code=EC-2026-000059",
+   "pass": true
+  },
+  {
+   "id": "STUDENT-UPDATE-METADATA-AFTER-SIGNUP",
+   "expected": "profil inchangé (student)",
+   "actual": "HTTP=200 role=student",
+   "pass": true
+  },
+  {
+   "id": "TEACHER-PATCH-OWN-ROLE",
+   "expected": "refusé, rôle inchangé",
+   "actual": "HTTP=403 role=teacher",
+   "pass": true
+  },
+  {
+   "id": "STUDENT-READ-OTHER-STUDENT",
+   "expected": "aucune ligne",
+   "actual": "HTTP=200 rows=0",
+   "pass": true
+  },
+  {
+   "id": "F2-STUDENT-ENROLLED-SUBMIT",
+   "expected": "201 création autorisée",
+   "actual": "HTTP=201",
+   "pass": true
+  },
+  {
+   "id": "F2-STUDENT-NOT-ENROLLED-SUBMIT",
+   "expected": "refusé",
+   "actual": "HTTP=403",
+   "pass": true
+  },
+  {
+   "id": "F2-LESSONS-ENROLLED",
+   "expected": "1 leçon visible",
+   "actual": "rows=1",
+   "pass": true
+  },
+  {
+   "id": "F2-LESSONS-NOT-ENROLLED",
+   "expected": "0 leçon visible",
+   "actual": "rows=0",
+   "pass": true
+  },
+  {
+   "id": "ANSWER-KEY-STUDENT",
+   "expected": "aucune ligne",
+   "actual": "rows=0",
+   "pass": true
+  },
+  {
+   "id": "ANSWER-KEY-TEACHER",
+   "expected": "ligne visible (propriétaire)",
+   "actual": "rows=1",
+   "pass": true
+  },
+  {
+   "id": "SUBMISSION-READ-OTHER-STUDENT",
+   "expected": "0 ligne (aucune soumission propre)",
+   "actual": "rows=0",
+   "pass": true
+  },
+  {
+   "id": "STUDENT-PATCH-SCORE",
+   "expected": "refusé / score NULL",
+   "actual": "HTTP=204 score=null",
+   "pass": true
+  },
+  {
+   "id": "E24-INACTIVE-DIRECT-REST",
+   "expected": "accès refusé (is_active=false)",
+   "actual": "lessons=200/1 submit=409",
+   "pass": false
+  },
+  {
+   "id": "E24-SELF-REACTIVATION",
+   "expected": "refusé",
+   "actual": "HTTP=204 is_active=true",
+   "pass": false
+  },
+  {
+   "id": "E24-LOGIN-DISABLED",
+   "expected": "refusé (401/400)",
+   "actual": "HTTP=200 token=true",
+   "pass": false
+  },
+  {
+   "id": "GOTRUE-ADMIN-ANON",
+   "expected": "401/403",
+   "actual": "HTTP=401",
+   "pass": true
+  },
+  {
+   "id": "GOTRUE-SETTINGS-PUBLIC",
+   "expected": "200 (comportement normal)",
+   "actual": "HTTP=200",
+   "pass": true
+  },
+  {
+   "id": "GOTRUE-USER-ANON",
+   "expected": "401",
+   "actual": "HTTP=401",
+   "pass": true
+  },
+  {
+   "id": "STORAGE-PRIVATE-DIRECT",
+   "expected": "refusé (400/403/404)",
+   "actual": "HTTP=400",
+   "pass": true
+  },
+  {
+   "id": "AUDIT-INSERT-CLIENT",
+   "expected": "refusé (écriture réservée serveur)",
+   "actual": "HTTP=201",
+   "pass": false
+  }
+ ]
+}

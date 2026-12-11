@@ -1,0 +1,4 @@
+﻿OUVERTURE: {"expanded":"true","panel":true,"links":["Accueil","├Ç propos","Programme","Fonctionnement","Contact","Connexion","Rejoindre le club"],"label":"Fermer le menu"}
+CLIQUER LIEN ANCRE: {"hash":"#programme","scrollY":2113,"panelClosed":true,"expanded":"false"}
+ESC + LIEN /register: {"escapeCloses":true,"registerLinksOnPage":null}
+CIBLE TACTILE >=44px: {"w":44,"h":44,"ok":true}

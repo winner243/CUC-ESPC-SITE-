@@ -1,0 +1,6 @@
+﻿MOBILE MENU: {"menuButton":true,"expandedBefore":"false","links":[],"panelAfterClick":false}
+APRES CLIQ LIEN ANCRE: {"hash":"","scrollY":0}
+SKIP LINK: {"skipExists":true,"active":true}
+DESKTOP: {"faqOpens":true,"nav":["#accueil","#a-propos","#programme","#fonctionnement","#contact"],"registerLoginLinks":10,"anchorsTargetExist":true}
+ANCRE PROGRAMME: {"hash":"#programme","scrollY":1275,"programmeTop":80}
+CTA REGISTER: {"href":"/register","text":"Rejoindre le club"}
