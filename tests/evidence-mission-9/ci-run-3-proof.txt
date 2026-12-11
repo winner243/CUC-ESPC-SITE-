@@ -1,0 +1,26 @@
+﻿Preuves CI Mission 9 - Phase E
+Genere: 2026-12-11T01:40:55.7871552+01:00
+Repo: https://github.com/winner243/CUC-ESPC-SITE-
+Run #3 (SUCCESS): https://github.com/winner243/CUC-ESPC-SITE-/actions/runs/48682157429
+Head SHA: 02743cb
+
+JOB Lint, typecheck, test & build -> success
+  Lint / Typecheck / Test / Audit production dependencies / Build -> success
+JOB Validate migrations on a fresh database -> success
+  Apply Supabase auth stubs -> success
+  Apply migrations in order (0001->0012) -> success
+  Run admin modules tests (rollback) -> success
+  Run role & member code tests -> success
+  Run RLS isolation tests (rollback) -> success
+  Run pedagogy tests -> success
+
+Runs precedents: #1 failure (stub auth.users.raw_app_meta_data manquante -> fix df72c62), #2 failure (doublon UUID 5555 admin/roles sans rollback -> fix 02743cb)
+Historique git local:
+02743cb fix(CI): suites admin/rls en BEGIN...ROLLBACK (protocole run-suite.js) - evite le doublon UUID 5555 entre admin et roles
+df72c62 fix(CI): stub auth.users - ajouter raw_app_meta_data (trigger 0012 valide a la creation)
+169592c Merge: historique initial distant (LICENSE)
+9e248c9 Mission 9: landing publique CUC-ESPC, SEO, sauvegardes et preuves
+f48a379 Initial commit
+
+Secrets: git status propre, .env.local + /backups/ ignores (.gitignore), 0 secret stagne (verifie avant commit initial 9e248c9)
+
