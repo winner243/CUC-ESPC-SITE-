@@ -40,13 +40,17 @@ as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
 
---    `auth.users` : colonnes minimales référencées par la fondation.
+--    `auth.users` : colonnes minimales référencées par les fondation et les
+--    déclencheurs (0001 : raw_user_meta_data ; 0011/0012 : raw_app_meta_data,
+--    ce dernier étant listé dans `AFTER UPDATE OF` — validé à la création du
+--    trigger, d'où sa présence obligatoire ici).
 create table if not exists auth.users (
-  id         uuid primary key,
-  email      text,
+  id                 uuid primary key,
+  email              text,
   raw_user_meta_data jsonb not null default '{}'::jsonb,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  raw_app_meta_data  jsonb not null default '{}'::jsonb,
+  created_at         timestamptz not null default now(),
+  updated_at         timestamptz not null default now()
 );
 
 -- 4. Droits (ACL) : reproduit les privilèges accordés par la plateforme
