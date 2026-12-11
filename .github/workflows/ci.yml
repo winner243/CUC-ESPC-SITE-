@@ -89,11 +89,15 @@ jobs:
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/english_club_test
 
-      # Ordre CI imposé : admin → roles → rls → pedagogy (la suite rls dépend
-      # du fixture Super Admin créé par roles ; run-suite.js en local).
-      - name: Run admin modules tests
+      # Ordre CI imposé : admin → roles → rls → pedagogy (protocole run-suite.js) :
+      #   admin/rls  = BEGIN…ROLLBACK (fixtures non persistantes)
+      #   roles/pedagogy = commit (les fixtures suivantes en dépendent)
+      # Sans rollback, admin laisse le UUID 55555555-… dans auth.users et la
+      # suite roles (même UUID, bloc 6) échoue sur doublon de clé primaire.
+      - name: Run admin modules tests (rollback)
         run: |
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/db/admin-modules-tests.sql
+          { echo "BEGIN;"; cat tests/db/admin-modules-tests.sql; echo "ROLLBACK;"; } \
+            | psql "$DATABASE_URL" -v ON_ERROR_STOP=1
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/english_club_test
 
@@ -103,9 +107,10 @@ jobs:
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/english_club_test
 
-      - name: Run RLS isolation tests
+      - name: Run RLS isolation tests (rollback)
         run: |
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/db/rls-tests.sql
+          { echo "BEGIN;"; cat tests/db/rls-tests.sql; echo "ROLLBACK;"; } \
+            | psql "$DATABASE_URL" -v ON_ERROR_STOP=1
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/english_club_test
 
